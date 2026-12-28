@@ -13,10 +13,17 @@ import {
 import { normaliserTexte } from '../shared/format.ts';
 
 const IMG_MUG = '/src/assets/images/product_mug_blanc_1798389610980.jpg';
-const IMG_TSHIRT = '/src/assets/images/product_tshirt_vierge_1798389611071.jpg';
+const IMG_MUG_BICOLORE = '/src/assets/images/product_mug_bicolore_1798475922558.jpg';
+const IMG_TOTE_BAG = '/src/assets/images/product_tote_bag_1798475923150.jpg';
 const IMG_ENCRES = '/src/assets/images/product_encres_cmyk_1798389611752.jpg';
 const IMG_PAPIER = '/src/assets/images/product_papier_transfert_1798389613742.jpg';
+const IMG_RUBAN = '/src/assets/images/product_ruban_thermique_1798475924628.jpg';
 const IMG_GOURDE = '/src/assets/images/product_gourde_metal_1798389612191.jpg';
+const IMG_SOUS_VERRES = '/src/assets/images/product_sous_verres_alu_1798475923494.jpg';
+const IMG_SUB_TUMBLER_HAITI = '/src/assets/images/sublimation_tumbler_haiti_1798476327365.jpg';
+const IMG_SUB_MUG_HAITI = '/src/assets/images/sublimation_mug_personnalise_1798476327618.jpg';
+const IMG_SUB_TSHIRT_HAITI = '/src/assets/images/sublimation_tshirt_personnalise_1798476328392.jpg';
+const IMG_SUB_COLLECTION_HAITI = '/src/assets/images/sublimation_collection_haiti_1798476328882.jpg';
 
 const SEED_CATEGORIES = [
   {
@@ -224,7 +231,10 @@ const SEED_PRODUCTS: SeedProduct[] = [
     marque: 'Tendo Pro',
     conseilsPresse: '190 °C · 180 s · pression moyenne',
     vedette: true,
-    images: [{ url: IMG_MUG, alt: 'Deux mugs céramique blancs vierges de sublimation sur pierre claire' }],
+    images: [
+      { url: IMG_MUG, alt: 'Deux mugs céramique blancs vierges de sublimation sur pierre claire' },
+      { url: IMG_SUB_MUG_HAITI, alt: 'Exemple de sublimation : mug céramique blanc personnalisé vagues bleu, rouge et or' },
+    ],
     variantes: [
       {
         sku: 'MUG-AAA-11OZ-BLC',
@@ -275,6 +285,7 @@ const SEED_PRODUCTS: SeedProduct[] = [
       { url: '/src/assets/images/tshirt_noir_modele_1798391518582.jpg', alt: 'T-shirt col rond noir vierge de sublimation' },
       { url: '/src/assets/images/tshirt_jaune_modele_1798391519177.jpg', alt: 'T-shirt col rond jaune vierge de sublimation' },
       { url: '/src/assets/images/tshirt_polo_col_1798391519235.jpg', alt: 'Polo à col blanc vierge de sublimation' },
+      { url: IMG_SUB_TSHIRT_HAITI, alt: 'Exemple de sublimation : t-shirt blanc polyester avec drapeau d’Haïti' },
     ],
     variantes: [
       {
@@ -492,15 +503,19 @@ const SEED_PRODUCTS: SeedProduct[] = [
   {
     slug: 'gourde-isotherme-inox-sublimation-600ml',
     categorieSlug: 'gourdes-metal',
-    nom: 'Gourde isotherme inox mate',
-    descriptionCourte: 'Double paroi acier inoxydable, surface blanche droite facile à presser.',
+    nom: 'Gourde & tumbler isotherme inox',
+    descriptionCourte: 'Tumbler et gourde double paroi acier inoxydable, surface blanche prête à sublimer.',
     description:
       'Gourde de sport isotherme avec revêtement polymère mat ultra-lisse et bouchon inox étanche. Corps parfaitement cylindrique permettant un marquage panoramique en presse mug ou four.',
     matiere: 'Acier inoxydable 304',
     marque: 'Tendo Pro',
     conseilsPresse: '185 °C · 60 s (rotation) ou 5 min au four',
     vedette: true,
-    images: [{ url: IMG_GOURDE, alt: 'Gourde isotherme blanche mate et sous-verre aluminium vierge' }],
+    images: [
+      { url: IMG_GOURDE, alt: 'Gourde isotherme blanche mate et sous-verre aluminium vierge' },
+      { url: IMG_SUB_TUMBLER_HAITI, alt: 'Exemple de sublimation : tumbler isotherme 20 oz personnalisé avec le drapeau d’Haïti' },
+      { url: IMG_SUB_COLLECTION_HAITI, alt: 'Collection d’objets sublimés personnalisés Haïti : tumbler, mug, sous-verre et tote bag' },
+    ],
     variantes: [
       {
         sku: 'GRD-INOX-500-BLC',
@@ -543,7 +558,10 @@ const SEED_PRODUCTS: SeedProduct[] = [
     marque: 'Tendo Pro',
     conseilsPresse: '190 °C · 60 s · retirer le film protecteur',
     vedette: true,
-    images: [{ url: IMG_GOURDE, alt: 'Sous-verre rond blanc aluminium vierge et gourde isotherme' }],
+    images: [
+      { url: IMG_SOUS_VERRES, alt: 'Sous-verres ronds en aluminium blanc brillant à sublimer avec dos antidérapant' },
+      { url: IMG_SUB_COLLECTION_HAITI, alt: 'Collection d’objets sublimés personnalisés Haïti : sous-verre aluminium géométrique, tumbler, mug et tote bag' },
+    ],
     variantes: [
       {
         sku: 'ALUM-SV-ROND-10',
@@ -572,7 +590,7 @@ const SEED_PRODUCTS: SeedProduct[] = [
     marque: 'Tendo Accessoires',
     conseilsPresse: 'Tenue continue jusqu’à 250 °C',
     vedette: false,
-    images: [{ url: IMG_PAPIER, alt: 'Rouleau de ruban thermique ambre à côté d’une ramette de papier' }],
+    images: [{ url: IMG_RUBAN, alt: 'Deux rouleaux de ruban adhésif thermique polyimide ambre 10 mm et 20 mm' }],
     variantes: [
       {
         sku: 'RUB-TH-10MM-33M',
@@ -614,7 +632,7 @@ const SEED_PRODUCTS: SeedProduct[] = [
     marque: 'Tendo Pro',
     conseilsPresse: '190 °C · 180 s · pression moyenne',
     vedette: false,
-    images: [{ url: IMG_MUG, alt: 'Mugs céramique vierges de sublimation sur support clair' }],
+    images: [{ url: IMG_MUG_BICOLORE, alt: 'Mugs céramique blancs bicolores avec intérieur et anse noir et bleu royal' }],
     variantes: [
       {
         sku: 'MUG-BIC-11-NOIR',
@@ -657,7 +675,10 @@ const SEED_PRODUCTS: SeedProduct[] = [
     marque: 'Tendo Textile',
     conseilsPresse: '195 °C · 50 s · pression moyenne',
     vedette: false,
-    images: [{ url: IMG_TSHIRT, alt: 'Textiles blancs vierges de sublimation pliés sur table claire' }],
+    images: [
+      { url: IMG_TOTE_BAG, alt: 'Sac tote bag vierge en toile polyester canvas blanc 300 g à sublimer' },
+      { url: IMG_SUB_COLLECTION_HAITI, alt: 'Collection d’objets sublimés personnalisés Haïti : sac tote bag motif tropical, tumbler, mug et sous-verre' },
+    ],
     variantes: [
       {
         sku: 'TOT-CAN-3842-BLC',

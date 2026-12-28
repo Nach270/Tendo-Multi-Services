@@ -31,6 +31,41 @@ type ViewMode =
 const HERO_IMAGE = '/src/assets/images/hero_tendo_pro_studio_1798392080924.jpg';
 const CART_STORAGE_KEY = 'tendo_panier_v2_htg';
 
+const SHOWCASE_EXAMPLES = [
+  {
+    id: 'tumbler-haiti',
+    titre: 'Tumbler isotherme — Drapeau d’Haïti',
+    sousTitre: 'Rendu panoramique sur inox 20 oz avec paille',
+    image: '/src/assets/images/sublimation_tumbler_haiti_1798476327365.jpg',
+    alt: 'Tumbler isotherme inox personnalisé par sublimation avec le drapeau d’Haïti',
+    slug: 'gourde-isotherme-inox-sublimation-600ml',
+  },
+  {
+    id: 'mug-haiti',
+    titre: 'Mug céramique — Vagues bleu, rouge & or',
+    sousTitre: 'Impression brillante haute définition sur 11 oz',
+    image: '/src/assets/images/sublimation_mug_personnalise_1798476327618.jpg',
+    alt: 'Mug céramique blanc personnalisé par sublimation motif vagues Haïti bleu, rouge et or',
+    slug: 'mug-ceramique-blanc-aaa-11oz',
+  },
+  {
+    id: 'tshirt-haiti',
+    titre: 'T-shirt polyester — Drapeau d’Haïti',
+    sousTitre: 'Transfert net et durable sur textile 160 g',
+    image: '/src/assets/images/sublimation_tshirt_personnalise_1798476328392.jpg',
+    alt: 'T-shirt polyester blanc personnalisé avec le drapeau d’Haïti',
+    slug: 't-shirt-polyester-sublimation-160g',
+  },
+  {
+    id: 'collection-haiti',
+    titre: 'Coffret complet personnalisé Haïti',
+    sousTitre: 'Tumbler, mug, sous-verre alu & tote bag assortis',
+    image: '/src/assets/images/sublimation_collection_haiti_1798476328882.jpg',
+    alt: 'Collection d’objets sublimés personnalisés Haïti : tumbler, mug, sous-verre et sac tote bag',
+    slug: 'tote-bag-polyester-canvas-300g',
+  },
+];
+
 function createIdempotencyKey(): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
     return crypto.randomUUID();
@@ -101,7 +136,7 @@ export default function App() {
     }
   }, [cart]);
 
-  const loadReferenceData = useCallback(async () => {
+  const loadReferenceData = useCallback(async (attempt = 0) => {
     try {
       const [catRes, zoneRes, pageRes, allRes] = await Promise.all([
         fetch('/api/categories'),
@@ -109,28 +144,36 @@ export default function App() {
         fetch('/api/pages'),
         fetch('/api/produits?limit=48'),
       ]);
-      if (catRes.ok) {
+      const anyFailed = !catRes.ok || !zoneRes.ok || !pageRes.ok || !allRes.ok;
+      if (catRes.ok && (catRes.headers.get('content-type') || '').includes('application/json')) {
         const d = await catRes.json();
         setCategories(d.categories || []);
       }
-      if (zoneRes.ok) {
+      if (zoneRes.ok && (zoneRes.headers.get('content-type') || '').includes('application/json')) {
         const d = await zoneRes.json();
         setZones(d.zones || []);
       }
-      if (pageRes.ok) {
+      if (pageRes.ok && (pageRes.headers.get('content-type') || '').includes('application/json')) {
         const d = await pageRes.json();
         setPages(d.pages || []);
       }
-      if (allRes.ok) {
+      if (allRes.ok && (allRes.headers.get('content-type') || '').includes('application/json')) {
         const d = await allRes.json();
         setAllProduitsWholesale(d.produits || []);
       }
+      if (anyFailed && attempt < 2) {
+        setTimeout(() => loadReferenceData(attempt + 1), 900 * (attempt + 1));
+      }
     } catch (err) {
-      console.error('Failed to load reference data:', err);
+      if (attempt < 2) {
+        setTimeout(() => loadReferenceData(attempt + 1), 900 * (attempt + 1));
+      } else {
+        console.error('Failed to load reference data:', err);
+      }
     }
   }, []);
 
-  const loadProduits = useCallback(async () => {
+  const loadProduits = useCallback(async (attempt = 0) => {
     setLoadingCatalog(true);
     setCatalogError(null);
     try {
@@ -148,17 +191,30 @@ export default function App() {
       params.set('limit', '24');
 
       const res = await fetch(`/api/produits?${params.toString()}`);
+      const isJson = (res.headers.get('content-type') || '').includes('application/json');
+      if (!isJson) {
+        throw new Error('Réponse serveur invalide');
+      }
       const data = await res.json();
       if (!res.ok) {
+        if (res.status >= 500 && attempt < 2) {
+          setTimeout(() => loadProduits(attempt + 1), 900 * (attempt + 1));
+          return;
+        }
         setCatalogError(data?.error || 'Impossible de charger le catalogue.');
+        setLoadingCatalog(false);
         return;
       }
       setProduits(data.produits || []);
       setPagination(data.pagination || { page: 1, limit: 24, total: 0, totalPages: 1 });
       if (data.facets) setFacets(data.facets);
+      setLoadingCatalog(false);
     } catch {
+      if (attempt < 2) {
+        setTimeout(() => loadProduits(attempt + 1), 900 * (attempt + 1));
+        return;
+      }
       setCatalogError('Impossible de joindre le serveur. Vérifiez votre connexion.');
-    } finally {
       setLoadingCatalog(false);
     }
   }, [
@@ -492,13 +548,69 @@ export default function App() {
               onSortChange={setSortBy}
               onPageChange={setPageNum}
               onResetFilters={resetFilters}
+              onRetry={() => {
+                loadReferenceData();
+                loadProduits();
+              }}
               onOpenProduct={openProduct}
               onQuickAdd={(prod) => {
                 if (prod.variantes[0]) addToCart(prod, prod.variantes[0], 1);
               }}
             />
 
-            {/* Section 3: Concise operational guarantees */}
+            {/* Section 3: Personalized sublimation showcase (Haiti flag tumbler & objects) */}
+            <section className="border-t border-[var(--color-line)] bg-[var(--color-surface)]">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
+                  <div className="space-y-1.5">
+                    <p className="text-xs font-semibold text-[var(--color-accent)]">
+                      Exemples de personnalisation
+                    </p>
+                    <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--color-ink)]">
+                      Rendu sublimation · Collection Haïti
+                    </h2>
+                    <p className="text-sm text-[var(--color-ink-muted)] max-w-2xl">
+                      Découvrez le résultat obtenu sur nos supports vierges : tumbler inox, mug
+                      céramique, t-shirt polyester, sous-verre aluminium et tote bag.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                  {SHOWCASE_EXAMPLES.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => openProduct(item.slug)}
+                      className="group text-left flex flex-col h-full rounded-lg overflow-hidden border border-[var(--color-line)] bg-[var(--color-canvas)] hover:border-[var(--color-accent)] transition-colors focus-visible:outline-2"
+                    >
+                      <div className="aspect-[4/3] w-full overflow-hidden bg-[var(--color-surface-muted)]">
+                        <img
+                          src={item.image}
+                          alt={item.alt}
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+                        />
+                      </div>
+                      <div className="p-4 flex flex-col flex-1">
+                        <h3 className="text-sm font-semibold text-[var(--color-ink)] leading-snug group-hover:text-[var(--color-accent)] transition-colors">
+                          {item.titre}
+                        </h3>
+                        <p className="text-xs text-[var(--color-ink-muted)] mt-1">
+                          {item.sousTitre}
+                        </p>
+                        <span className="mt-auto pt-3 text-xs font-semibold text-[var(--color-accent)]">
+                          Voir le support vierge →
+                        </span>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* Section 4: Concise operational guarantees */}
             <section className="border-t border-[var(--color-line)] bg-[var(--color-surface-muted)]">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16 grid grid-cols-1 md:grid-cols-3 gap-10">
                 <div className="space-y-2">

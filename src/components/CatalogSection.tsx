@@ -28,6 +28,7 @@ interface CatalogSectionProps {
   onSortChange: (val: string) => void;
   onPageChange: (page: number) => void;
   onResetFilters: () => void;
+  onRetry: () => void;
   onOpenProduct: (slug: string) => void;
   onQuickAdd: (produit: ProduitDTO) => void;
 }
@@ -55,6 +56,7 @@ export function CatalogSection({
   onSortChange,
   onPageChange,
   onResetFilters,
+  onRetry,
   onOpenProduct,
   onQuickAdd,
 }: CatalogSectionProps) {
@@ -244,9 +246,16 @@ export function CatalogSection({
       {error && (
         <div
           role="alert"
-          className="p-4 border border-red-200 bg-red-50 text-red-800 rounded-md text-sm mb-8"
+          className="p-4 border border-red-200 bg-red-50 text-red-800 rounded-md text-sm mb-8 flex flex-wrap items-center justify-between gap-3"
         >
-          {error}
+          <span>{error}</span>
+          <button
+            type="button"
+            onClick={onRetry}
+            className="px-4 py-1.5 text-xs font-semibold rounded-md bg-[var(--color-ink)] text-white hover:bg-[var(--color-accent-hover)] transition-colors whitespace-nowrap"
+          >
+            Réessayer
+          </button>
         </div>
       )}
 
@@ -260,6 +269,22 @@ export function CatalogSection({
               <div className="h-4 w-32 bg-[var(--color-surface-muted)] rounded" />
             </div>
           ))}
+        </div>
+      ) : error && produits.length === 0 ? (
+        <div className="py-16 text-center border border-[var(--color-line)] rounded-lg bg-[var(--color-surface)]">
+          <p className="text-base font-medium text-[var(--color-ink)]">
+            Le catalogue n’a pas pu être chargé.
+          </p>
+          <p className="text-sm text-[var(--color-ink-muted)] mt-1">
+            Cliquez sur le bouton ci-dessous pour relancer la connexion au serveur.
+          </p>
+          <button
+            type="button"
+            onClick={onRetry}
+            className="mt-5 px-5 py-2.5 text-sm font-medium bg-[var(--color-ink)] text-white rounded-md hover:bg-[var(--color-accent-hover)] transition-colors"
+          >
+            Recharger le catalogue
+          </button>
         </div>
       ) : produits.length === 0 ? (
         <div className="py-16 text-center border border-[var(--color-line)] rounded-lg bg-[var(--color-surface)]">

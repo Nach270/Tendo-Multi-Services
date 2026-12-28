@@ -100,7 +100,11 @@ export function ProductDetailView({
           </div>
 
           {produit.images.length > 1 && (
-            <div className="grid grid-cols-6 gap-2" role="tablist" aria-label="Vues du produit">
+            <div
+              className="grid grid-cols-4 sm:grid-cols-7 gap-2"
+              role="tablist"
+              aria-label="Vues du produit"
+            >
               {produit.images.map((im, idx) => {
                 const selected = idx === activeImageIdx;
                 return (
