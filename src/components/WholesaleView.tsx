@@ -1,5 +1,6 @@
 import type { ProduitDTO } from '../shared/types.ts';
 import { formaterPrix } from '../shared/format.ts';
+import { BrandLogo } from './BrandLogo.tsx';
 
 interface WholesaleViewProps {
   produits: ProduitDTO[];
@@ -15,7 +16,8 @@ export function WholesaleView({ produits, onOpenProduct }: WholesaleViewProps) {
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-8">
-      <div className="max-w-2xl">
+      <div className="max-w-2xl space-y-3">
+        <BrandLogo variant="catalog" />
         <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--color-ink)]">
           Grille des tarifs de gros
         </h1>

@@ -17,6 +17,7 @@ import { TrackingView } from './components/TrackingView.tsx';
 import { InfoPagesView } from './components/InfoPagesView.tsx';
 import { WholesaleView } from './components/WholesaleView.tsx';
 import { AdminView } from './components/AdminView.tsx';
+import { BrandLogo } from './components/BrandLogo.tsx';
 
 type ViewMode =
   | 'accueil'
@@ -281,14 +282,14 @@ export default function App() {
       {/* Top Bar Contract: 3 zones separated by gap-8 */}
       <header className="sticky top-0 z-40 h-16 border-b border-white/10 bg-[var(--color-ink)] text-white">
         <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-8">
-          {/* Zone 1: Single wordmark */}
+          {/* Zone 1: Brand logo lockup */}
           <button
             type="button"
             onClick={() => navigate('accueil')}
-            className="text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0"
-            style={{ fontFamily: 'var(--font-display)' }}
+            aria-label="Accueil TENDO MULTI-SERVICES"
+            className="whitespace-nowrap shrink-0 focus-visible:outline-[var(--color-yellow)] rounded-md"
           >
-            Tendo Multiservices
+            <BrandLogo variant="header" />
           </button>
 
           {/* Zone 2: 5 concise single-line links */}
@@ -592,9 +593,7 @@ export default function App() {
       <footer className="bg-[var(--color-ink)] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-12 gap-8">
           <div className="md:col-span-5 space-y-3">
-            <p className="text-lg font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
-              Tendo Multiservices
-            </p>
+            <BrandLogo variant="footer" />
             <p className="text-sm text-blue-100 max-w-sm leading-relaxed">
               Boutique de supports vierges et consommables de sublimation pour ateliers, créateurs
               et revendeurs.

@@ -3,6 +3,7 @@ import { Search, SlidersHorizontal, X } from 'lucide-react';
 import type { CategorieDTO, ProduitDTO } from '../shared/types.ts';
 import { formaterPrix } from '../shared/format.ts';
 import { ProductImage } from './ProductImage.tsx';
+import { BrandLogo } from './BrandLogo.tsx';
 
 interface CatalogSectionProps {
   produits: ProduitDTO[];
@@ -69,14 +70,17 @@ export function CatalogSection({
 
   return (
     <section id="catalogue" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-18">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-[var(--color-line)]">
-        <div>
-          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--color-ink)]">
-            Catalogue supports & consommables
-          </h2>
-          <p className="text-sm text-[var(--color-ink-muted)] mt-1.5 tabular-nums">
-            {pagination.total} référence(s) publiée(s) · tarifs unitaires et dégressifs automatiques
-          </p>
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[var(--color-line)]">
+        <div className="space-y-3">
+          <BrandLogo variant="catalog" />
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--color-ink)]">
+              Catalogue supports & consommables
+            </h2>
+            <p className="text-sm text-[var(--color-ink-muted)] mt-1 tabular-nums">
+              {pagination.total} référence(s) publiée(s) · tarifs unitaires et dégressifs automatiques
+            </p>
+          </div>
         </div>
 
         {/* Search input */}
