@@ -1,0 +1,6 @@
+{
+  "name": "Tendo Multiservices",
+  "description": "Boutique en ligne de vente au détail et en gros de supports vierges et consommables de sublimation, avec prix dégressifs, gestion de stock et suivi de commande.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
